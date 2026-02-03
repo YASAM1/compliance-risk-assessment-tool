@@ -1,0 +1,400 @@
+[
+  {
+    "output": {
+      "documents": {
+        "project": {
+          "project_id": "MB-2025-RA-001",
+          "project_name": "MedBridge Telehealth Compliance Risk Assessment",
+          "project_manager": "Ava Reynolds",
+          "assessment_date": "2026-02-03"
+        },
+        "risk_rows": [
+          {
+            "ref_id": "R-01",
+            "topic": "Disaster recovery - no cross-region failover",
+            "risk": "No cross-region replication or failover increases risk of prolonged outage and data loss in an AWS regional event impacting PHI availability.",
+            "control_environment": "Hosted in AWS US-East-1; documented DR plan with RTO/RPO targets, but no cross-region failover configured.",
+            "control_activities": "DR plan documents RTO/RPO and backup strategy; backups retained 30 days; formal vendor dependency mapping not documented.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Possible",
+              "risk_level": "HIGH"
+            },
+            "mitigations_warnings_remedies": "Enable cross-region replication and automated failover, implement vendor recovery dependency mapping, and perform DR simulation exercises quarterly.",
+            "information_and_communications": "Escalation protocol in DR plan (Engineering -> CTO -> CEO); communicate failover procedures and runbooks to engineering and execs.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Improbable",
+              "risk_level": "MEDIUM"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "Cross-region replication and periodic tests would materially reduce outage risk; costs and architecture changes required.",
+            "evidence": [
+              {
+                "doc_type": "pdf",
+                "doc_title": "Med Bridge Dr Plan 2025",
+                "quote_or_snippet": "Offsite Backup: - Cross-region replication NOT currently enabled",
+                "confidence": 0.95
+              }
+            ]
+          },
+          {
+            "ref_id": "R-02",
+            "topic": "Backup & restore testing gaps",
+            "risk": "Backup restore testing is out-of-date (last documented test June 2023) and annual restore testing not completed for 2024, increasing risk that restores will fail during an incident.",
+            "control_environment": "Automated daily DB snapshots and nightly incremental file backups exist; retention 30 days; encryption at rest.",
+            "control_activities": "Automated snapshots and backups configured; formal restore testing frequency defined but not executed in 2024.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Possible",
+              "risk_level": "HIGH"
+            },
+            "mitigations_warnings_remedies": "Schedule and document quarterly restore tests, validate restore procedures, consider longer retention and cross-region copies for critical PHI data.",
+            "information_and_communications": "DR restores should be reported through incident escalation; results documented and shared with CTO and Security Officer.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Improbable",
+              "risk_level": "MEDIUM"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "Restores are currently unproven for 2024; testing reduces both likelihood and severity of failed recovery.",
+            "evidence": [
+              {
+                "doc_type": "pdf",
+                "doc_title": "Med Bridge Dr Plan 2025",
+                "quote_or_snippet": "Backup Testing: - Last documented test: June 2023 - Formal restore testing frequency: Annual (not yet completed for 2024)",
+                "confidence": 0.92
+              }
+            ]
+          },
+          {
+            "ref_id": "R-03",
+            "topic": "Recovery time objectives exceed best practice",
+            "risk": "RTO of 24 hours for critical systems may lead to unacceptable downtime for telehealth services and regulatory/customer impact.",
+            "control_environment": "RTO/RPO documented in DR plan; responsibilities assigned to CTO and Engineering Lead.",
+            "control_activities": "Incident escalation and roles defined; RTO targets set but noted as exceeding best practice.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Possible",
+              "risk_level": "MEDIUM"
+            },
+            "mitigations_warnings_remedies": "Optimize architecture for faster recovery (shorten RTO), automate failover, and conduct DR simulations to validate reduced RTO.",
+            "information_and_communications": "RTO expectations should be communicated to business owners and included in SLA reviews with vendors.",
+            "controls_present": "Yes",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Improbable",
+              "risk_level": "LOW"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "Control exists (DR plan) but needs improvement; mitigation reduces impact on availability.",
+            "evidence": [
+              {
+                "doc_type": "pdf",
+                "doc_title": "Med Bridge Dr Plan 2025",
+                "quote_or_snippet": "Recovery Time Objective (RTO): - Critical systems: 24 hours ... Known Gaps: RTO targets exceed industry best practice (target < 12 hours)",
+                "confidence": 0.9
+              }
+            ]
+          },
+          {
+            "ref_id": "R-04",
+            "topic": "Cyber insurance limits & regulatory fines sublimit",
+            "risk": "Current cyber insurance limits (aggregate $1,000,000; regulatory fines sublimit $250,000) may be insufficient for multi-state PHI breaches and HIPAA penalties.",
+            "control_environment": "Active cyber liability policy in place covering unauthorized access, PHI breaches, ransomware, and regulatory investigations.",
+            "control_activities": "Policy maintained and reviewed by Finance and CTO; claims process and reporting timelines documented.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Possible",
+              "risk_level": "HIGH"
+            },
+            "mitigations_warnings_remedies": "Evaluate increasing aggregate limits and regulatory fines coverage, purchase regulatory add-ons or excess coverage, and maintain compliance to avoid sublimit exposures.",
+            "information_and_communications": "Insurance conditions and limits communicated to Finance and Legal; claims must be reported within 72 hours.",
+            "controls_present": "Yes",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Improbable",
+              "risk_level": "MEDIUM"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "Insurance reduces financial exposure but current sublimits may still leave regulatory risk unaddressed.",
+            "evidence": [
+              {
+                "doc_type": "pdf",
+                "doc_title": "Cyber Insurance Policy Summary",
+                "quote_or_snippet": "Coverage Limits: Aggregate: $1,000,000 ... Regulatory Fines & Penalties: $250,000 ... Aggregate coverage limit may be insufficient for multi-state PHI breach.",
+                "confidence": 0.95
+              }
+            ]
+          },
+          {
+            "ref_id": "R-05",
+            "topic": "Insurance exclusions tied to security maintenance and patching",
+            "risk": "Policy exclusions for failure to maintain minimum security standards and failure to patch within 90 days could void coverage if controls lapse.",
+            "control_environment": "Policy lists security requirements (MFA admin, encrypted backups, annual training, IR plan). Some required controls are partially implemented.",
+            "control_activities": "Annual training and IR plan exist; patch management and MFA coverage for all accounts are not fully implemented.",
+            "pre_mitigation": {
+              "severity": "Intolerable",
+              "likelihood": "Possible",
+              "risk_level": "EXTREME"
+            },
+            "mitigations_warnings_remedies": "Implement formal patch management with 90-day SLAs, enforce MFA for all accounts, maintain documented IR plan and evidence of training to meet policy conditions.",
+            "information_and_communications": "Security compliance status must be communicated to Insurance/Finance; maintain audit trail for patches and control enforcement.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Improbable",
+              "risk_level": "HIGH"
+            },
+            "acceptable_to_proceed": "No",
+            "comments_and_notes": "Noncompliance with insurer conditions could lead to denied claims; urgent remediation recommended.",
+            "evidence": [
+              {
+                "doc_type": "pdf",
+                "doc_title": "Cyber Insurance Policy Summary",
+                "quote_or_snippet": "Exclusions: Failure to maintain minimum security standards ... Failure to patch critical vulnerabilities within 90 days of notice",
+                "confidence": 0.96
+              },
+              {
+                "doc_type": "word",
+                "doc_title": "Information Security Policy",
+                "quote_or_snippet": "MFA is required for administrative accounts ... MFA is not currently enforced for all non-administrative accounts.",
+                "confidence": 0.94
+              }
+            ]
+          },
+          {
+            "ref_id": "R-06",
+            "topic": "Authentication - MFA not enforced for non-admin users",
+            "risk": "Lack of MFA for non-administrative accounts increases likelihood of account compromise and unauthorized access to PHI.",
+            "control_environment": "RBAC and MFA required for admin/cloud access; partial enforcement noted in InfoSec policy.",
+            "control_activities": "MFA enforced for admin accounts; access provisioning and deprovisioning processes exist but quarterly reviews not consistently documented.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Probable",
+              "risk_level": "HIGH"
+            },
+            "mitigations_warnings_remedies": "Enforce MFA for all user accounts, roll out company-wide MFA, and monitor adoption with compliance reporting.",
+            "information_and_communications": "Security officer to communicate MFA rollout plan and deadlines; require completion prior to access to PHI systems.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Improbable",
+              "risk_level": "MEDIUM"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "MFA for admin already exists; extending to all users is feasible and high priority.",
+            "evidence": [
+              {
+                "doc_type": "word",
+                "doc_title": "Information Security Policy",
+                "quote_or_snippet": "MFA is required for: - Administrative accounts ... MFA is not currently enforced for all non-administrative accounts.",
+                "confidence": 0.95
+              }
+            ]
+          },
+          {
+            "ref_id": "R-07",
+            "topic": "Endpoint and BYOD management lacking MDM",
+            "risk": "BYOD allowed and no formal MDM increases risk of data leakage or loss from unmanaged devices accessing PHI.",
+            "control_environment": "Company-issued laptops have full-disk encryption and remote wipe; BYOD permitted without an MDM solution.",
+            "control_activities": "Antivirus and automatic OS patching on company devices; no centralized MDM for personal devices.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Possible",
+              "risk_level": "HIGH"
+            },
+            "mitigations_warnings_remedies": "Implement MDM for BYOD, require device enrollment, enforce remote wipe and encryption, and limit PHI access from unmanaged devices.",
+            "information_and_communications": "BYOD policy updates and enrollment requirements should be communicated via HR and Security; exceptions documented and approved by CTO.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Improbable",
+              "risk_level": "MEDIUM"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "MDM adoption will reduce data leakage risk and support compliance with PHI protections.",
+            "evidence": [
+              {
+                "doc_type": "word",
+                "doc_title": "Information Security Policy",
+                "quote_or_snippet": "Personal devices may be used under a Bring Your Own Device (BYOD) policy. Formal mobile device management (MDM) solution not yet implemented.",
+                "confidence": 0.9
+              }
+            ]
+          },
+          {
+            "ref_id": "R-08",
+            "topic": "Monitoring & detection - no centralized SIEM or 24/7 SOC",
+            "risk": "Lack of centralized SIEM and 24/7 SOC monitoring can delay detection and response to incidents like phishing or suspicious exports.",
+            "control_environment": "CloudTrail enabled and application logs retained; no centralized SIEM and no 24/7 SOC.",
+            "control_activities": "Logging configured (App logs 90 days, DB logs 30 days); intrusion detection alerts exist but no centralized correlation.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Probable",
+              "risk_level": "HIGH"
+            },
+            "mitigations_warnings_remedies": "Deploy centralized SIEM, increase log retention where appropriate, and engage managed detection or 24/7 SOC services; implement automated alerting for data exports.",
+            "information_and_communications": "Security Officer to publish monitoring roadmap; incidents escalated per DR/IR plan to CTO and Legal when PHI suspected.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Possible",
+              "risk_level": "MEDIUM"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "Multiple phishing incidents in log indicate detection is reactive; SIEM/SOC would reduce time-to-detect.",
+            "evidence": [
+              {
+                "doc_type": "word",
+                "doc_title": "Information Security Policy",
+                "quote_or_snippet": "24/7 Security Operations Center (SOC) monitoring not currently in place. Centralized SIEM platform not currently deployed.",
+                "confidence": 0.92
+              },
+              {
+                "doc_type": "csv",
+                "doc_title": "Incident Log",
+                "quote_or_snippet": "2024-01-12 Phishing email resulted in credential exposure ... MFA prevented escalation; 2024-10-21 Suspicious internal data export activity - Under investigation",
+                "confidence": 0.9
+              }
+            ]
+          },
+          {
+            "ref_id": "R-09",
+            "topic": "Training completion shortfall",
+            "risk": "Annual HIPAA/security training completion rate ~85% with several employees overdue, increasing human risk (misdelivery, phishing clicks).",
+            "control_environment": "Annual training required; phishing simulations twice yearly; training completion tracked in HR.",
+            "control_activities": "Training exists and is tracked; enforcement and blocking for noncompliance not explicit.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Probable",
+              "risk_level": "HIGH"
+            },
+            "mitigations_warnings_remedies": "Require completion before access to PHI systems, automate reminders, remedial training for failures, and tie compliance to access controls.",
+            "information_and_communications": "Security Officer and HR should coordinate notifications; remedial training results reported to CTO.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Improbable",
+              "risk_level": "MEDIUM"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "Incident log shows phishing and email misdelivery events consistent with training gaps.",
+            "evidence": [
+              {
+                "doc_type": "word",
+                "doc_title": "Information Security Policy",
+                "quote_or_snippet": "Training completion rate for 2024: 85%",
+                "confidence": 0.9
+              },
+              {
+                "doc_type": "excel",
+                "doc_title": "HIPAA Training",
+                "quote_or_snippet": "James Patel ... Training Completed? No; Michael Torres ... Last HIPAA Training Date blank; Liam O'Connor ... Not Assigned",
+                "confidence": 0.93
+              }
+            ]
+          },
+          {
+            "ref_id": "R-10",
+            "topic": "Third-party vendor - missing BAAs and EU hosting",
+            "risk": "Vendors accessing patient data without BAAs (e.g., MailJet, HRCloud) or with EU hosting may create contractual and cross-border PHI compliance exposures.",
+            "control_environment": "Vendor onboarding requires BAAs and SOC2 when applicable; annual reassessments recommended but not always completed.",
+            "control_activities": "Some vendors have BAAs and SOC2; others lack BAAs or SOC2 and have older security review dates.",
+            "pre_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Possible",
+              "risk_level": "HIGH"
+            },
+            "mitigations_warnings_remedies": "Obtain BAAs for vendors handling PHI, restrict PHI to vendors with acceptable hosting locations, and prioritize re-review of high-risk vendors.",
+            "information_and_communications": "Procurement and Security must coordinate to remediate BAAs and document vendor controls.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Improbable",
+              "risk_level": "MEDIUM"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "MailJet lacks a BAA and is EU-hosted; corrective action required to avoid cross-border PHI issues.",
+            "evidence": [
+              {
+                "doc_type": "excel",
+                "doc_title": "Vendor List",
+                "quote_or_snippet": "MailJet ... Business Associate Agreement (BAA) Signed? No ... Data Hosting Location: EU",
+                "confidence": 0.9
+              }
+            ]
+          },
+          {
+            "ref_id": "R-11",
+            "topic": "Third-party vendor - missing SOC2 / encryption at rest",
+            "risk": "Some vendors (e.g., AnalyticsHub) lack SOC2 Type II and do not encrypt at rest, increasing risk of data exposure even if de-identified.",
+            "control_environment": "Vendor list contains risk tiering and last security review dates; some vendors marked N/A for BAAs.",
+            "control_activities": "Vendor security assessments performed at onboarding; annual reassessments recommended but not always done.",
+            "pre_mitigation": {
+              "severity": "Tolerable",
+              "likelihood": "Possible",
+              "risk_level": "MEDIUM"
+            },
+            "mitigations_warnings_remedies": "Require SOC2 or equivalent for vendors processing sensitive data, mandate encryption at rest, or apply data minimization and contractual protections.",
+            "information_and_communications": "Security to track remediations and inform procurement to withhold PHI until remediated.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Acceptable",
+              "likelihood": "Improbable",
+              "risk_level": "LOW"
+            },
+            "acceptable_to_proceed": "Yes",
+            "comments_and_notes": "Risk lower for de-identified data but still important to enforce contractual safeguards.",
+            "evidence": [
+              {
+                "doc_type": "excel",
+                "doc_title": "Vendor List",
+                "quote_or_snippet": "AnalyticsHub ... SOC 2 Type II Report? No ... Encryption At Rest? No",
+                "confidence": 0.85
+              }
+            ]
+          },
+          {
+            "ref_id": "R-12",
+            "topic": "Incident response & access revocation delays / unresolved suspicious export",
+            "risk": "Incomplete access revocation (48-hour delay) and an unresolved suspicious internal data export increase risk of insider exfiltration and regulatory breach.",
+            "control_environment": "Incident response procedures and escalation exist; tabletop IR exercise not conducted in 2024; access removal initiated by HR upon termination.",
+            "control_activities": "IR steps defined; access deprovisioning process exists but not always timely; incident investigations sometimes remain open.",
+            "pre_mitigation": {
+              "severity": "Intolerable",
+              "likelihood": "Probable",
+              "risk_level": "EXTREME"
+            },
+            "mitigations_warnings_remedies": "Conduct tabletop exercises, enforce immediate automated deprovisioning on termination, finalize investigation of suspicious export, and implement stricter privileged access reviews.",
+            "information_and_communications": "Ensure Legal, Security, and CTO are promptly notified; document remediation and notify affected parties per HIPAA timelines.",
+            "controls_present": "No",
+            "post_mitigation": {
+              "severity": "Undesirable",
+              "likelihood": "Possible",
+              "risk_level": "HIGH"
+            },
+            "acceptable_to_proceed": "No",
+            "comments_and_notes": "Unresolved data export combined with past delayed revocation indicates urgent need for process automation and investigation closure.",
+            "evidence": [
+              {
+                "doc_type": "csv",
+                "doc_title": "Incident Log",
+                "quote_or_snippet": "2024-10-21 | Suspicious internal data export activity | High | No | Under investigation",
+                "confidence": 0.96
+              },
+              {
+                "doc_type": "csv",
+                "doc_title": "Incident Log",
+                "quote_or_snippet": "2024-12-02 | Incomplete access revocation for terminated employee | High | Yes | Access removed after 48 hours",
+                "confidence": 0.95
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+]
